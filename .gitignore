@@ -29,3 +29,18 @@ metastore_db/
 
 # Logs
 *.log
+
+# Member 2 - Sentiment140 datasets
+dataset/*.csv
+dataset/*.zip
+dataset/*.gz
+
+# Original dataset archives
+raw.zip
+trainingandtestdata.zip
+
+# Generated reference results
+output/reference/*
+
+# Temporary dataset preparation files
+dataset/*.tmp

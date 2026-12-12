@@ -1,0 +1,89 @@
+{
+    "dataset_name": "Sentiment140",
+    "source": "https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip",
+    "sampling_method": "Stratified random sampling",
+    "random_seed": 435,
+    "encoding": "UTF-8",
+    "columns": [
+        "label",
+        "text"
+    ],
+    "sentiment_labels": {
+        "0": "Negative",
+        "4": "Positive"
+    },
+    "datasets": {
+        "25": {
+            "filename": "tweets_25.csv",
+            "percentage": 25,
+            "total_records": 400000,
+            "negative_tweets": 200000,
+            "positive_tweets": 200000,
+            "invalid_rows": 0,
+            "invalid_labels": 0,
+            "empty_tweets": 0,
+            "file_size_bytes": 30987258,
+            "file_size_mb": 30.99,
+            "sha256": "a18ce8bb743e5dd7436d83425518d8c0106372d81e2e73f5ac4c6f6fb6b6a1a9",
+            "validation_checks": {
+                "Correct CSV header": true,
+                "Correct record count": true,
+                "Correct negative count": true,
+                "Correct positive count": true,
+                "Valid column structure": true,
+                "Valid sentiment labels": true,
+                "No empty tweets": true,
+                "SHA-256 integrity": true
+            },
+            "status": "PASSED"
+        },
+        "50": {
+            "filename": "tweets_50.csv",
+            "percentage": 50,
+            "total_records": 800000,
+            "negative_tweets": 400000,
+            "positive_tweets": 400000,
+            "invalid_rows": 0,
+            "invalid_labels": 0,
+            "empty_tweets": 0,
+            "file_size_bytes": 61924862,
+            "file_size_mb": 61.92,
+            "sha256": "d8c26e50054fa7430a6eb017273f315cbaae470a2138cea7ef4dcb1fe6a77175",
+            "validation_checks": {
+                "Correct CSV header": true,
+                "Correct record count": true,
+                "Correct negative count": true,
+                "Correct positive count": true,
+                "Valid column structure": true,
+                "Valid sentiment labels": true,
+                "No empty tweets": true,
+                "SHA-256 integrity": true
+            },
+            "status": "PASSED"
+        },
+        "100": {
+            "filename": "tweets_100.csv",
+            "percentage": 100,
+            "total_records": 1600000,
+            "negative_tweets": 800000,
+            "positive_tweets": 800000,
+            "invalid_rows": 0,
+            "invalid_labels": 0,
+            "empty_tweets": 0,
+            "file_size_bytes": 123886483,
+            "file_size_mb": 123.89,
+            "sha256": "d64ba6f6baa4ac2533ee42317dfc2aa472fc2548a04fe985545f92a751b6b168",
+            "validation_checks": {
+                "Correct CSV header": true,
+                "Correct record count": true,
+                "Correct negative count": true,
+                "Correct positive count": true,
+                "Valid column structure": true,
+                "Valid sentiment labels": true,
+                "No empty tweets": true,
+                "SHA-256 integrity": true
+            },
+            "status": "PASSED"
+        }
+    }
+}
