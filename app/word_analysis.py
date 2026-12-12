@@ -8,8 +8,11 @@ Usage:
       /opt/spark-apps/word_analysis.py <25|50|100> [output_dir]
 
     25|50|100  : dataset percentage (tweets_25.csv, tweets_50.csv or tweets_100.csv)
-    output_dir : optional folder for the results file (e.g. /opt/spark-output)
+    output_dir : optional output root (e.g. /opt/spark-output); the top-20 lists are
+                 saved as <output_dir>/spark/<size>/overall.csv, positive.csv and
+                 negative.csv, each with the columns word,count
 """
+import csv
 import os
 import sys
 import time
@@ -64,9 +67,9 @@ def main():
     negative = words.filter(lambda kv: kv[0][0] == "0").map(lambda kv: (kv[0][1], kv[1]))
 
     results = {
-        "Overall": top20(overall),
-        "Positive tweets": top20(positive),
-        "Negative tweets": top20(negative),
+        "overall": top20(overall),
+        "positive": top20(positive),
+        "negative": top20(negative),
     }
     elapsed = time.perf_counter() - start
 
@@ -78,19 +81,22 @@ def main():
           f"(negative {label_counts.get('0', 0)}, positive {label_counts.get('4', 0)})")
     print(f"Partitions : {partitions}")
     print(f"Spark mode : {spark.sparkContext.master}")
-    lines = []
-    for title, rows in results.items():
-        lines.append(f"\nTop 20 - {title}")
+    titles = {"overall": "Overall", "positive": "Positive tweets", "negative": "Negative tweets"}
+    for name, rows in results.items():
+        print(f"\nTop 20 - {titles[name]}")
         for rank, (word, count) in enumerate(rows, 1):
-            lines.append(f"{rank:>2}. {word:<15} {count}")
-    print("\n".join(lines))
+            print(f"{rank:>2}. {word:<15} {count}")
     print(f"\nTIME_S: {elapsed:.3f}")
 
     if output_dir:
-        out = os.path.join(output_dir, f"top_words_{size}.txt")
-        with open(out, "w") as f:
-            f.write("\n".join(lines).strip() + "\n")
-        print(f"Saved      : {out}")
+        out_dir = os.path.join(output_dir, "spark", str(size))
+        os.makedirs(out_dir, exist_ok=True)
+        for name, rows in results.items():
+            with open(os.path.join(out_dir, f"{name}.csv"), "w", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f)
+                writer.writerow(["word", "count"])
+                writer.writerows(rows)
+        print(f"Saved      : {out_dir}/overall.csv, positive.csv, negative.csv")
 
     spark.stop()
 
