@@ -45,6 +45,35 @@ word-frequency analysis.
 
 ## 3. Dataset Preparation
 
+### Download Prepared Datasets
+
+The prepared and verified Sentiment140 datasets are
+available through the following shared Google Drive folder.
+
+[Download Prepared Datasets](https://drive.google.com/drive/folders/1YC_kjkCbrJmz1B-IvzArjMJe-WOxNGPL?usp=sharing)
+
+Download the following three files:
+
+- tweets_25.csv
+- tweets_50.csv
+- tweets_100.csv
+
+Place all three files inside the dataset/ directory
+at the project root.
+
+Run the following command to verify dataset integrity:
+
+    python app/verify.py
+
+All three datasets should pass the verification checks.
+
+Group members who download the prepared datasets may
+skip Sections 3.1 to 3.3 and proceed directly to
+Section 4 (Dataset Verification).
+
+Alternatively, the datasets can be reproduced from
+the original source by following Sections 3.1 to 3.3.
+
 ### 3.1 Download the Original Dataset
 
 Download the original dataset from the following link.
